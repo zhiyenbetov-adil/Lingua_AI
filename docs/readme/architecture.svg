@@ -1,0 +1,62 @@
+<svg width="980" height="360" viewBox="0 0 980 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">LinguaAI architecture</title>
+  <desc id="desc">Architecture diagram connecting React frontend, Spring Boot backend, PostgreSQL database and Gemini AI.</desc>
+  <style>
+    .card { filter: drop-shadow(0 18px 28px rgba(15,23,42,.12)); }
+    .flow { stroke-dasharray: 12 12; animation: move 1.8s linear infinite; }
+    @keyframes move { to { stroke-dashoffset: -48; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="980" y1="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="68" x2="270" y1="94" y2="252" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="green" x1="386" x2="588" y1="94" y2="252" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#15803D"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="704" x2="906" y1="94" y2="252" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FB923C"/>
+      <stop offset="1" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <rect width="980" height="360" rx="28" fill="url(#bg)"/>
+  <text x="490" y="52" text-anchor="middle" fill="#0F172A" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="900">LinguaAI system flow</text>
+
+  <path class="flow" d="M292 174H370" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
+  <path class="flow" d="M610 174H688" stroke="#16A34A" stroke-width="6" stroke-linecap="round"/>
+  <path class="flow" d="M489 256V300H806V256" stroke="#F97316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g class="card">
+    <rect x="68" y="96" width="224" height="160" rx="28" fill="url(#blue)"/>
+    <text x="180" y="142" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="900">React UI</text>
+    <text x="180" y="178" text-anchor="middle" fill="#DBEAFE" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Vite + TypeScript</text>
+    <text x="180" y="210" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Dashboard, courses,</text>
+    <text x="180" y="232" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">AI tools and themes</text>
+  </g>
+
+  <g class="card">
+    <rect x="378" y="96" width="224" height="160" rx="28" fill="url(#green)"/>
+    <text x="490" y="142" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="900">Spring Boot</text>
+    <text x="490" y="178" text-anchor="middle" fill="#DCFCE7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">JWT + REST API</text>
+    <text x="490" y="210" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Auth, content, AI,</text>
+    <text x="490" y="232" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">progress tracking</text>
+  </g>
+
+  <g class="card">
+    <rect x="688" y="96" width="224" height="160" rx="28" fill="url(#orange)"/>
+    <text x="800" y="142" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="900">PostgreSQL</text>
+    <text x="800" y="178" text-anchor="middle" fill="#FFEDD5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Flyway migrations</text>
+    <text x="800" y="210" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Users, lessons, cards,</text>
+    <text x="800" y="232" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">dialogues and history</text>
+  </g>
+
+  <g class="card">
+    <rect x="365" y="292" width="250" height="44" rx="22" fill="#0F172A"/>
+    <text x="490" y="320" text-anchor="middle" fill="#BAE6FD" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="900">Gemini AI integration</text>
+  </g>
+</svg>

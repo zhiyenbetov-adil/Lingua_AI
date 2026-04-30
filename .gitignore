@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+.codex/
+node_modules/
+dist/
+build/
+target/
+.env
+.env.local
+*.log
+*.tsbuildinfo

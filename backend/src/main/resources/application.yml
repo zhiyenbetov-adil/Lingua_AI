@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: linguaai
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/linguaai}
+    username: ${DATABASE_USERNAME:linguaai}
+    password: ${DATABASE_PASSWORD:linguaai}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-local-development-secret-change-this}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+  cors:
+    allowed-origin: ${FRONTEND_URL:http://localhost:5173},http://127.0.0.1:5173
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.1-flash-lite-preview}
