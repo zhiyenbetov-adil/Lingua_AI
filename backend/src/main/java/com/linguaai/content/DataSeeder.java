@@ -38,7 +38,7 @@ public class DataSeeder implements CommandLineRunner {
     private void seedDemoUser() {
         users.findByEmail(AuthService.DEMO_EMAIL)
                 .orElseGet(() -> users.save(new AppUser("Demo Student", AuthService.DEMO_EMAIL,
-                        passwordEncoder.encode(AuthService.DEMO_PASSWORD))));
+                        passwordEncoder.encode(AuthService.DEMO_PASSWORD), "elephant-blue")));
     }
 
     private void seedCourses() {

@@ -122,8 +122,14 @@ public class AiService {
                 Create a lively English learning situational case.
                 Level: %s
                 Theme: %s
-                Write about 300 words in clear, natural English.
-                Include useful real-life phrases, but do not make it a dialogue-only script.
+                Return only these sections:
+                Story:
+                Useful phrases:
+                Mini task:
+                Write the story in 2-4 short paragraphs, about 220-300 words total, in clear natural English.
+                Useful phrases must be 5-7 short bullet-style phrases with a plain meaning.
+                The mini task must be one practical exercise for the student.
+                Do not return markdown headings.
                 """.formatted(cleanLevel, cleanTheme));
         return new CaseResponse(cleanTheme + " case", cleanLevel, cleanTheme, text);
     }

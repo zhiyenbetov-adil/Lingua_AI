@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class AuthService {
     public static final String DEMO_EMAIL = "demo@linguaai.com";
     public static final String DEMO_PASSWORD = "demo123";
-    private static final String DEFAULT_AVATAR = "zebra-blue";
+    private static final String DEFAULT_AVATAR = "elephant-blue";
 
     private final AppUserRepository users;
     private final PasswordEncoder passwordEncoder;

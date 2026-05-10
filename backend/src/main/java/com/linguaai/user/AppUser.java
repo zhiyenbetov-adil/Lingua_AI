@@ -29,7 +29,7 @@ public class AppUser {
     @Column(name = "password_hash")
     private String passwordHash;
 
-    private String avatar = "zebra-blue";
+    private String avatar = "elephant-blue";
 
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();

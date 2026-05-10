@@ -26,6 +26,7 @@ public class ContentService {
     private final FlashcardReviewRepository reviews;
     private final ReadyDialogueRepository readyDialogues;
 
+    @Transactional(readOnly = true)
     public List<CategoryResponse> categories() {
         Map<Long, Long> counts = lessons.findAll().stream()
                 .collect(Collectors.groupingBy(lesson -> lesson.getCategory().getId(), Collectors.counting()));
@@ -35,6 +36,7 @@ public class ContentService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public List<CourseResponse> courses(AppUser user) {
         Map<Long, List<Lesson>> byCategory = lessons.findAllByOrderByCategoryLevelAscSortOrderAsc().stream()
                 .collect(Collectors.groupingBy(lesson -> lesson.getCategory().getId()));
@@ -45,6 +47,7 @@ public class ContentService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public CourseResponse course(Long id, AppUser user) {
         CourseCategory category = categories.findById(id).orElseThrow(() -> new IllegalArgumentException("Course not found"));
         List<LessonResponse> courseLessons = lessons.findAllByOrderByCategoryLevelAscSortOrderAsc().stream()
@@ -64,6 +67,7 @@ public class ContentService {
         return lessonResponse(user, lesson);
     }
 
+    @Transactional(readOnly = true)
     public List<DeckResponse> decks() {
         return decks.findAll().stream()
                 .map(deck -> new DeckResponse(deck.getId(), deck.getSlug(), deck.getTitle(), deck.getLevel(), deck.getDescription(),
@@ -82,6 +86,7 @@ public class ContentService {
         reviews.save(review);
     }
 
+    @Transactional(readOnly = true)
     public List<ReadyDialogueResponse> readyDialogues() {
         return readyDialogues.findAll().stream()
                 .map(dialogue -> new ReadyDialogueResponse(dialogue.getId(), dialogue.getScenario(), dialogue.getLevel(),
@@ -89,6 +94,7 @@ public class ContentService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public ProgressResponse progress(AppUser user, long writingChecks, long dialogueSessions) {
         long totalLessons = lessons.count();
         long totalFlashcards = flashcards.count();

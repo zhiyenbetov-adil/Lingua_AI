@@ -27,11 +27,12 @@ const userKey = 'linguaai_user';
 const themeKey = 'linguaai_theme';
 const englishLevels = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const avatarOptions = [
+  { id: 'elephant-blue', label: 'Blue elephant', bg: '#cde9ff' },
   { id: 'zebra-blue', label: 'Blue zebra', bg: '#cde9ff' },
-  { id: 'zebra-pink', label: 'Pink zebra', bg: '#ffd8ea' },
-  { id: 'zebra-mint', label: 'Mint zebra', bg: '#ccf4e7' },
-  { id: 'zebra-lilac', label: 'Lilac zebra', bg: '#e3dcff' },
-  { id: 'zebra-peach', label: 'Peach zebra', bg: '#ffe0ca' },
+  { id: 'bear-blue', label: 'Blue bear', bg: '#cde9ff' },
+  { id: 'rabbit-pink', label: 'Pink rabbit', bg: '#ffd8ea' },
+  { id: 'cat-pink', label: 'Pink cat', bg: '#ffd8ea' },
+  { id: 'koala-pink', label: 'Pink koala', bg: '#ffd8ea' },
 ];
 
 function readStoredUser(): User | null {
@@ -62,6 +63,14 @@ export default function App() {
     localStorage.setItem(themeKey, theme);
   }, [theme]);
 
+  const saveAuth = useCallback((authToken: string, authUser: User) => {
+    localStorage.setItem(tokenKey, authToken);
+    localStorage.setItem(userKey, JSON.stringify(authUser));
+    setToken(authToken);
+    setUser(authUser);
+    setAuthOpen(false);
+  }, []);
+
   useEffect(() => {
     if (!token || !user) {
       return;
@@ -71,16 +80,19 @@ export default function App() {
         localStorage.setItem(userKey, JSON.stringify(freshUser));
         setUser(freshUser);
       })
-      .catch(() => undefined);
-  }, [api, token, user?.id]);
-
-  const saveAuth = useCallback((authToken: string, authUser: User) => {
-    localStorage.setItem(tokenKey, authToken);
-    localStorage.setItem(userKey, JSON.stringify(authUser));
-    setToken(authToken);
-    setUser(authUser);
-    setAuthOpen(false);
-  }, []);
+      .catch(async () => {
+        if (user.email === 'demo@linguaai.com') {
+          try {
+            const response = await api.demoLogin();
+            saveAuth(response.token, response.user);
+            return;
+          } catch {
+            // Fall through to the normal expired-session state.
+          }
+        }
+        handleUnauthorized();
+      });
+  }, [api, token, user, saveAuth, handleUnauthorized]);
 
   const signOut = () => {
     localStorage.removeItem(tokenKey);
@@ -230,7 +242,7 @@ function AuthModal({ api, copy, onClose, onAuth }: {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('demo@linguaai.com');
   const [password, setPassword] = useState('demo123');
-  const [avatar, setAvatar] = useState('fox');
+  const [avatar, setAvatar] = useState('elephant-blue');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -309,22 +321,84 @@ function Protected({ user, children }: { user: User | null; children: ReactEleme
 
 function AvatarMark({ avatarId }: { avatarId?: string }) {
   const avatar = avatarOptions.find((item) => item.id === avatarId) ?? avatarOptions[0];
+  const kind = avatar.id.split('-')[0];
   return (
     <span className="user-avatar" style={{ '--avatar-bg': avatar.bg } as CSSProperties} aria-label={avatar.label}>
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="20" fill="#fff7f2" />
-        <path d="M18 27c2-10 9-17 17-17 9 0 16 8 16 18 0 14-8 24-18 24S16 41 18 27Z" fill="#ffffff" />
-        <path d="M25 13c2-6 5-8 8-7 0 7-2 11-6 14Z" fill="#ffffff" />
-        <path d="M39 13c3-6 6-7 9-5-1 7-4 10-9 13Z" fill="#ffffff" />
-        <path d="M25 18c4 2 8 3 13 3M21 27c7 1 16 0 25-4M20 35c7 0 15-2 27-6M24 43c5-1 10-3 18-8" stroke="#11100f" strokeWidth="4" strokeLinecap="round" />
-        <path d="M32 23c-3 8-5 17-4 27" stroke="#11100f" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="27" cy="30" r="2.4" fill="#11100f" />
-        <circle cx="42" cy="28" r="2.4" fill="#11100f" />
-        <path d="M31 41c3 3 8 2 11-1" stroke="#11100f" strokeWidth="3" strokeLinecap="round" />
-        <path d="M20 24c-3 1-5 4-5 8 3-2 6-3 9-3" fill="#ffffff" stroke="#11100f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M50 23c4 1 6 4 6 8-3-2-7-3-10-2" fill="#ffffff" stroke="#11100f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <AnimalAvatar kind={kind} />
       </svg>
     </span>
+  );
+}
+
+function AnimalAvatar({ kind }: { kind: string }) {
+  if (kind === 'elephant') {
+    return (
+      <>
+        <path d="M14 33c-5-6-3-17 8-19 7-2 16-2 23 2 8 5 8 18 2 25-6 8-21 9-29 2" fill="#f7fbff" stroke="#11100f" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M45 28c9-3 13 6 8 12-4 5-11 2-11-4" fill="#f7fbff" stroke="#11100f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M18 28c-9-3-13 6-8 12 4 5 11 2 11-4" fill="#f7fbff" stroke="#11100f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M31 31c0 7-3 11-7 15 5 3 12 3 16 0-4-4-7-8-7-15" fill="#f7fbff" stroke="#11100f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="26" cy="28" r="2.2" fill="#11100f" />
+        <circle cx="39" cy="28" r="2.2" fill="#11100f" />
+      </>
+    );
+  }
+  if (kind === 'zebra') {
+    return (
+      <>
+        <path d="M19 29c2-11 9-18 17-18 9 0 15 8 15 18 0 13-7 23-17 23S17 42 19 29Z" fill="#ffffff" stroke="#11100f" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M24 15c2-6 5-8 8-7 0 7-2 10-6 14Z" fill="#ffffff" stroke="#11100f" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M41 15c3-5 6-6 9-4-1 6-4 9-9 12Z" fill="#ffffff" stroke="#11100f" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M25 19c5 3 11 3 17 2M21 29c8 1 17-1 27-5M21 37c8 0 16-2 27-7M25 45c6-1 12-4 19-9" stroke="#11100f" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="28" cy="31" r="2.1" fill="#11100f" />
+        <circle cx="41" cy="30" r="2.1" fill="#11100f" />
+      </>
+    );
+  }
+  if (kind === 'rabbit') {
+    return (
+      <>
+        <path d="M24 23c-4-12-3-20 1-22 5 1 7 11 7 23M39 23c3-12 8-18 12-17 3 4-1 13-9 21" fill="#fffafa" stroke="#11100f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M17 34c0-11 7-18 17-18s17 7 17 18c0 12-7 20-17 20s-17-8-17-20Z" fill="#fffafa" stroke="#11100f" strokeWidth="3" />
+        <circle cx="28" cy="34" r="2.2" fill="#11100f" />
+        <circle cx="40" cy="34" r="2.2" fill="#11100f" />
+        <path d="M34 38v5M28 44c4 3 8 3 12 0" stroke="#11100f" strokeWidth="3" strokeLinecap="round" />
+      </>
+    );
+  }
+  if (kind === 'cat') {
+    return (
+      <>
+        <path d="M18 27 14 12l13 8c4-2 9-2 13 0l12-8-4 15c3 4 4 9 3 14-2 9-9 14-19 14S15 50 13 41c-1-5 1-10 5-14Z" fill="#fffafa" stroke="#11100f" strokeWidth="3" strokeLinejoin="round" />
+        <circle cx="27" cy="35" r="2.2" fill="#11100f" />
+        <circle cx="39" cy="35" r="2.2" fill="#11100f" />
+        <path d="M33 39v4M27 44c4 3 8 3 12 0M19 38h8M39 38h8M19 44h8M39 44h8" stroke="#11100f" strokeWidth="2.6" strokeLinecap="round" />
+      </>
+    );
+  }
+  if (kind === 'koala') {
+    return (
+      <>
+        <circle cx="18" cy="27" r="9" fill="#fffafa" stroke="#11100f" strokeWidth="3" />
+        <circle cx="46" cy="27" r="9" fill="#fffafa" stroke="#11100f" strokeWidth="3" />
+        <path d="M16 36c0-12 7-20 16-20s16 8 16 20c0 11-6 18-16 18s-16-7-16-18Z" fill="#fffafa" stroke="#11100f" strokeWidth="3" />
+        <circle cx="27" cy="34" r="2" fill="#11100f" />
+        <circle cx="38" cy="34" r="2" fill="#11100f" />
+        <path d="M31 38c2-2 5-2 7 0-1 5-6 6-7 0Z" fill="#11100f" />
+        <path d="M28 46c3 2 7 2 10 0" stroke="#11100f" strokeWidth="3" strokeLinecap="round" />
+      </>
+    );
+  }
+  return (
+    <>
+      <circle cx="20" cy="24" r="8" fill="#f7fbff" stroke="#11100f" strokeWidth="3" />
+      <circle cx="44" cy="24" r="8" fill="#f7fbff" stroke="#11100f" strokeWidth="3" />
+      <path d="M16 34c0-11 7-18 16-18s16 7 16 18c0 12-7 20-16 20s-16-8-16-20Z" fill="#f7fbff" stroke="#11100f" strokeWidth="3" />
+      <circle cx="27" cy="34" r="2.2" fill="#11100f" />
+      <circle cx="38" cy="34" r="2.2" fill="#11100f" />
+      <path d="M28 43c3 3 7 3 10 0" stroke="#11100f" strokeWidth="3" strokeLinecap="round" />
+    </>
   );
 }
 
@@ -564,12 +638,68 @@ function SituationalCases({ api }: { api: ApiClient }) {
           <article className="case-result">
             <span>{caseResult.level} · {caseResult.theme}</span>
             <h4>{caseResult.title}</h4>
-            <p>{caseResult.text}</p>
+            <CaseContent text={caseResult.text} />
           </article>
         )}
       </div>
     </Page>
   );
+}
+
+function CaseContent({ text }: { text: string }) {
+  const sections = parseCaseText(text);
+  return (
+    <div className="case-content">
+      <section>
+        <h5>Story</h5>
+        {sections.story.map((paragraph, index) => <p key={`story-${index}`}>{paragraph}</p>)}
+      </section>
+      {sections.phrases.length > 0 && (
+        <section>
+          <h5>Useful phrases</h5>
+          <ul>
+            {sections.phrases.map((phrase) => <li key={phrase}>{phrase}</li>)}
+          </ul>
+        </section>
+      )}
+      {sections.task && (
+        <section className="case-task">
+          <h5>Mini task</h5>
+          <p>{sections.task}</p>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function parseCaseText(text: string) {
+  const clean = text
+    .replace(/\*\*/g, '')
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/\r/g, '')
+    .trim();
+  const phraseMatch = clean.match(/(?:Useful phrases|Useful Phrases|Key phrases|Toolkit)[:\s]*([\s\S]*?)(?:Mini task|Task|Practice task|$)/i);
+  const taskMatch = clean.match(/(?:Mini task|Task|Practice task)[:\s]*([\s\S]*)/i);
+  const storyText = clean
+    .replace(/(?:Useful phrases|Useful Phrases|Key phrases|Toolkit)[:\s]*[\s\S]*$/i, '')
+    .replace(/(?:Story|Situation|Case)[:\s]*/i, '')
+    .trim();
+  const story = storyText
+    .split(/\n{2,}|(?<=\.)\s+(?=[A-Z])/)
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .slice(0, 6);
+  const phrases = (phraseMatch?.[1] ?? '')
+    .split(/\n|•|-|;/)
+    .map((item) => item.trim())
+    .filter((item) => item.length > 3)
+    .slice(0, 8);
+  const task = taskMatch?.[1]?.trim().replace(/\n+/g, ' ');
+  return {
+    story: story.length ? story : [clean],
+    phrases,
+    task,
+  };
 }
 
 function Flashcards({ api }: { api: ApiClient }) {
